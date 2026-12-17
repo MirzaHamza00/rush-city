@@ -1,0 +1,9 @@
+{
+  "appId": "com.imaginaryworks.rushcity",
+  "appName": "Rush City",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#3B2C85",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
