@@ -9,7 +9,7 @@ on:
         default: '1.0.0'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   release:
@@ -74,3 +74,11 @@ jobs:
         with:
           name: Rush-City-${{ inputs.version_name }}-aab
           path: Rush-City-${{ inputs.version_name }}.aab
+
+      - name: Attach the App Bundle to a private draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-${{ inputs.version_name }}-${{ github.run_number }}
+          name: Rush City ${{ inputs.version_name }} (Play upload, build ${{ github.run_number }})
+          draft: true
+          files: Rush-City-${{ inputs.version_name }}.aab
