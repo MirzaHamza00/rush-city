@@ -1,28 +1,42 @@
 # Rush City, by Imaginary Works
 
-Android test build for Rush City, a bus station rush manager.
+A bus station rush manager game for Android.
 
 - App name: Rush City
 - Package: com.imaginaryworks.rushcity
-- The game itself is `www/index.html` (single file).
-- Every push to `main` builds a new test APK under **Releases**.
+- The game is one file: `www/index.html`
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
 
-## Restore the full game
+## Test builds (APK)
 
-If `www/index.html` is a stub, replace it with the latest **Rush-City-gameplay-test.html** build (rename to `index.html`). See `www/RESTORE.txt`.
-
-## Install on an Android phone
+Every push to `main` builds a test APK under **Releases**.
 
 1. Open this repository's **Releases** page.
 2. Download the newest `Rush-City-test.apk`.
 3. Allow installs from your browser if asked, then Install.
 
-## Recent updates
+## Play Store builds (AAB)
 
-- Heart icons (not life dots)
-- Tap a docked bus to fill matching passengers and depart
-- Softer Day 1–2 (no rain on Day 1, faster buses, more patience)
-- Shift events after the day-1 tour
-- Free Calm once per day
-- Clock progress fills the capsule
-- Tutorial updated for fill-and-go
+**Actions > Build Play Store release (AAB) > Run workflow**, enter the version name (for example `1.0.0`). The signed `.aab` appears under the run's **Artifacts**; upload it in Play Console.
+
+The workflow needs these repository secrets (Settings > Secrets and variables > Actions):
+
+| Secret | What it is |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore file, base64 encoded |
+| `ANDROID_KEYSTORE_PASSWORD` | Password of the keystore and key |
+| `ANDROID_KEY_ALIAS` | Key alias, `upload` |
+
+Keep a copy of the keystore and password somewhere safe. With Play App Signing, a lost upload key can be reset in Play Console, but it takes time.
+
+## Ads
+
+Ads use Google AdMob through `@capacitor-community/admob`. Until the real AdMob IDs are added, the app uses Google's test IDs.
+
+- AdMob **app ID**: repository variable `ADMOB_APP_ID` (Settings > Secrets and variables > Actions > Variables).
+- Rewarded and interstitial **ad unit IDs**: `ADS` near the top of the ads section in `www/index.html`. Set `test:false` there for the production build.
+
+## Before each Play release
+
+- `const TEST=false;` in `www/index.html` (the release build checks this).
+- Real AdMob IDs in place and `test:false`.
