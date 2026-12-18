@@ -15,3 +15,12 @@ Android test build for Rush City, a bus station rush manager.
 4. Tap Install, then open Rush City.
 
 Ads in this test build are placeholders (no real AdMob yet).
+
+## Recent gameplay updates
+
+- Hearts UI uses heart icons (not dots)
+- Tap a docked bus to board all matching passengers and depart
+- Softer Day 1–2 (extra heart, more patience, gentler goals)
+- Daily shift events shown in the day banner
+- One free Calm per day
+- Warning when a passenger is about to leave
