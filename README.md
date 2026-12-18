@@ -4,8 +4,12 @@ Android test build for Rush City, a bus station rush manager.
 
 - App name: Rush City
 - Package: com.imaginaryworks.rushcity
-- Game files: `www/index.html` + `www/game-a.js` + `www/game-b.js`
+- The game itself is `www/index.html` (single file).
 - Every push to `main` builds a new test APK under **Releases**.
+
+## Restore the full game
+
+If `www/index.html` is a stub, replace it with the latest **Rush-City-gameplay-test.html** build (rename to `index.html`). See `www/RESTORE.txt`.
 
 ## Install on an Android phone
 

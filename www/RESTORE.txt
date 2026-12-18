@@ -1,9 +1,16 @@
-Replace www/index.html with Rush-City-gameplay-test.html from the build (rename to index.html).
+IMPORTANT: Replace www/index.html with the full game file.
 
-Includes:
-- Heart icons instead of life dots
-- Tap bus = fill matching passengers and depart
-- Softer Day 1-2
-- Shift events in day banner
-- Free calm once per day
-- About-to-leave warning
+The automated push cannot send the ~200KB index.html in one request.
+
+Do this:
+1. Download Rush-City-gameplay-test.html from the chat artifact
+2. Rename it to index.html
+3. In GitHub: open www/index.html → pencil (Edit) → replace all content, or drag-drop via Upload files
+   OR from a clone:
+   cp Rush-City-gameplay-test.html www/index.html
+   git add www/index.html
+   git commit -m "Full gameplay build"
+   git push
+
+Includes: heart icons, fill-and-go buses, softer Day 1-2, shift events,
+free calm, clock capsule progress fill, updated tutorial.
