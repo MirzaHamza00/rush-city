@@ -1,0 +1,9 @@
+Replace www/index.html with Rush-City-gameplay-test.html from the build (rename to index.html).
+
+Includes:
+- Heart icons instead of life dots
+- Tap bus = fill matching passengers and depart
+- Softer Day 1-2
+- Shift events in day banner
+- Free calm once per day
+- About-to-leave warning
