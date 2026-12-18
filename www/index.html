@@ -518,7 +518,8 @@ function demoInterstitial(cb){ai();const a=$('#ad');a.querySelector('.adbox').in
 function resetAdBox(){$('#ad .adbox').innerHTML='<svg width="70" height="70" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg>Rewarded ad<small>Demo placeholder. In the Android app a real AdMob video plays here.</small>'}
 function demoAd(cb){ai();const a=$('#ad');a.classList.add('on');let n=3;$('#adCnt').textContent=n;const iv=setInterval(()=>{n--;$('#adCnt').textContent=n;if(n<=0){clearInterval(iv);a.classList.remove('on');sfx('buy');cb()}},900)}
 /* ---- AdMob (Android app). Test IDs from Google until the real AdMob IDs are added. ---- */
-const ADS={test:true,rewarded:'ca-app-pub-3940256099942544/5224354917',inter:'ca-app-pub-3940256099942544/1033173712'};
+const ADS={test:true,rewarded:'ca-app-pub-8492279813789325/7589492504',inter:'ca-app-pub-8492279813789325/3173257857'};
+if(ADS.test){ADS.rewarded='ca-app-pub-3940256099942544/5224354917';ADS.inter='ca-app-pub-3940256099942544/1033173712'}
 const AdS={on:false,rewardOk:false,rewardRes:null,interRes:null,rewardReady:false,interReady:false,can:true};
 function adMob(){return NATIVE&&window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?plug('AdMob'):null}
 async function adsInit(){const A=adMob();if(!A)return;try{

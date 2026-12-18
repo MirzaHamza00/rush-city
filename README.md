@@ -31,12 +31,12 @@ Keep a copy of the keystore and password somewhere safe. With Play App Signing, 
 
 ## Ads
 
-Ads use Google AdMob through `@capacitor-community/admob`. Until the real AdMob IDs are added, the app uses Google's test IDs.
+Ads use Google AdMob through `@capacitor-community/admob`.
 
-- AdMob **app ID**: repository variable `ADMOB_APP_ID` (Settings > Secrets and variables > Actions > Variables).
-- Rewarded and interstitial **ad unit IDs**: `ADS` near the top of the ads section in `www/index.html`. Set `test:false` there for the production build.
+- AdMob app ID: `ca-app-pub-8492279813789325~5752832500` (release build). Test APKs use Google's test app ID.
+- Ad units (in `www/index.html`, `ADS`): rewarded `ca-app-pub-8492279813789325/7589492504`, interstitial `ca-app-pub-8492279813789325/3173257857`.
+- Test APKs show Google test ads (`test:true`). The Play release build switches to real ads automatically (`test:false`).
 
 ## Before each Play release
 
 - `const TEST=false;` in `www/index.html` (the release build checks this).
-- Real AdMob IDs in place and `test:false`.

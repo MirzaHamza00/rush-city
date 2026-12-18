@@ -29,8 +29,11 @@ jobs:
             exit 1
           fi
 
-      - name: Check test mode is off
-        run: grep -q "const TEST=false;" www/index.html || { echo "::error::www/index.html still has TEST mode on"; exit 1; }
+      - name: Check test mode is off and switch ads to real
+        run: |
+          grep -q "const TEST=false;" www/index.html || { echo "::error::www/index.html still has TEST mode on"; exit 1; }
+          sed -i 's/const ADS={test:true,/const ADS={test:false,/' www/index.html
+          grep -q "const ADS={test:false," www/index.html
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -38,7 +41,7 @@ jobs:
           node-version: 22
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -47,7 +50,7 @@ jobs:
         run: npm install
 
       - name: Create and configure the Android project
-        run: scripts/setup-android.sh $(( 1000 + ${{ github.run_number }} )) "${{ inputs.version_name }}" "${{ vars.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713' }}"
+        run: scripts/setup-android.sh $(( 1000 + ${{ github.run_number }} )) "${{ inputs.version_name }}" "${{ vars.ADMOB_APP_ID || 'ca-app-pub-8492279813789325~5752832500' }}"
 
       - name: Build the App Bundle
         run: |
