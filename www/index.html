@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rush City</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap">
+<style>@font-face{font-family:'Outfit';font-weight:500;font-display:block;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Outfit';font-weight:600;font-display:block;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Outfit';font-weight:700;font-display:block;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Outfit';font-weight:800;font-display:block;src:url(fonts/outfit-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Outfit';font-weight:900;font-display:block;src:url(fonts/outfit-latin-900-normal.woff2) format('woff2')}</style>
 <style>
 :root{--ink:#1E2433;--ink2:#5D6680;--f:"Outfit",system-ui,sans-serif;--acc:#22B07D}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -376,6 +375,8 @@ body.native #splash{border-radius:0}
   <div class="k" style="text-align:center">How to play</div><div id="howBody"></div><div id="howDots"></div>
   <div class="howr"><button class="big ghost" id="howPrev">Back</button><button class="big" id="howNext">Next</button></div>
   <a href="https://github.com/MirzaHamza00/rush-city/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px;font-size:12px;font-weight:600;color:#8A93A8;text-decoration:none">Privacy policy</a>
+  <a href="mailto:imaginary.works00@gmail.com?subject=Rush%20City%201.1.0" style="display:block;text-align:center;margin-top:8px;font-size:14px;font-weight:700;color:#3D8BFF;text-decoration:none">Tell us what to improve</a>
+  <div style="text-align:center;margin-top:8px;font-size:11px;color:#B3BACB">Rush City 1.1.0</div>
 </div></div>
 <div id="tour"><div id="tHole"></div><div id="tBub"><div class="tk">Quick tour</div><h3 id="tT"></h3><p id="tS"></p><div class="tr"><button id="tSkip">Skip</button><span id="tC"></span><button id="tN">Next</button></div></div></div>
 <div id="splash" role="dialog" aria-label="Imaginary Works">
@@ -597,7 +598,7 @@ function renderSug(){const g=suggestion();const el=$('#sug');$('#sugI').style.ba
 function renderHome(){const c=C(),s=CS(),p=cityPct();renderNewCity();document.documentElement.style.setProperty('--acc',c.acc);$('#home').style.setProperty('--h1',c.h1);$('#home').style.setProperty('--h2',c.h2);
   $('#hName').textContent=c.name;$('#hName').style.color=c.dark?'#fff':'';$('#hSub').textContent=`City ${G.city+1} · ${c.sub}`;$('#hSub').style.color=c.dark?'#C9C2F0':'';$('#hBar').style.width=p+'%';$('#hPct').textContent=p+'% built';
   const nx=CITIES[G.city+1];$('#hNext').textContent=nx?(G.unlock[G.city+1]?`${nx.name} unlocked`:`70% unlocks ${nx.name}`):'Final city';[$('#hPct'),$('#hNext')].forEach(e=>e.style.color=c.dark?'#C9C2F0':'');
-  const rs=canResume();const rn=D&&D.away&&D.cityIdx===G.city?D:s.run;$('#playT').textContent=(rs?'Resume Day ':'Start Day ')+s.day;$('#playS').textContent=rs&&rn?`${String(Math.floor(hourOf(rn.t))%24).padStart(2,'0')}:00 · ${Math.min(rn.del,rn.goal)}/${rn.goal} delivered`:'4 rush hours · ~5 min';$('#home').style.setProperty('--h3',c.dark?'#262A46':shade(c.ground[0],.45));money();
+  const rs=canResume();const rn=D&&D.away&&D.cityIdx===G.city?D:s.run;$('#playT').textContent=(rs?'Resume Day ':'Start Day ')+s.day;$('#playS').textContent=rs&&rn?`${String(Math.floor(hourOf(rn.t))%24).padStart(2,'0')}:00 · ${Math.min(rn.del,rn.goal)}/${rn.goal} delivered`:`4 rush hours · ~${dayLen()/60} min`;$('#home').style.setProperty('--h3',c.dark?'#262A46':shade(c.ground[0],.45));money();
   const afford=FAC.some(f=>{const l=facLv(f.id);return l<3&&G.coins>=f.cost[l]});$('#bdS').style.display=afford?'flex':'none';
   const md=G.mis.filter(m=>m.done&&!m.claimed).length;$('#bdM').style.display=md?'flex':'none';$('#bdM').textContent=md;
   $('#bdC').style.display=G.chest?'flex':'none';$('#bChest').classList.toggle('glow',G.chest);const al=G.adLeft??5;$('#bdF').textContent=al;$('#bdF').style.display=al>0?'flex':'none';renderSug()}
@@ -610,7 +611,7 @@ function toast2(t){const d=document.createElement('div');d.className='toast on';
 let chestLoot=null;function openChest(){chestLoot={c:Math.round(rnd(80,200)/10)*10,g:Math.floor(rnd(2,5))};$('#chLoot').innerHTML=`<div>${COINC}${chestLoot.c}</div><div>${GEMC}${chestLoot.g}</div>`;openM('#mChest');sfx('chest')}
 function takeChest(m){G.coins+=chestLoot.c*m;G.gems+=chestLoot.g*m;G.chest=false;save();closeM('#mChest');sfx('buy');money();bump('#hCoinP');bump('#hGemP');renderHome()}
 $('#chTake').onclick=()=>takeChest(1);$('#chAd').onclick=()=>playAd(()=>takeChest(2));
-$('#bPlay').onclick=()=>{ai();sfx('horn');const first=!G.tourG&&!canResume();playFromHome();if(first&&D){D.pause=true;setTimeout(()=>startTour('game',()=>{G.tourG=1;save();if(D)D.pause=false}),650)}};
+$('#bPlay').onclick=()=>{ai();sfx('horn');playFromHome()};
 $('#pauseB').onclick=()=>{ai();pauseGame()};$('#pov').onclick=()=>{resumeGame()};$('#pRes').onclick=resumeGame;$('#pRes2').onclick=resumeGame;$('#pHome').onclick=goHome;$('#pHow').onclick=()=>{openHow()};
 $('#pSnd').onclick=()=>{AU.on=!AU.on;if(AU.m)AU.m.gain.value=AU.on?.55:0;$('#pSnd').textContent='Sound: '+(AU.on?'on':'off');$$('.snd').forEach(b=>b.style.opacity=AU.on?1:.45)};
 $('#howB').onclick=()=>{ai();openHow()};$('#howPrev').onclick=()=>{if(howI>0){howI--;renderHow()}};$('#howNext').onclick=()=>{if(howI<HOW.length-1){howI++;renderHow()}else closeM('#mHow')};
@@ -703,17 +704,19 @@ function along(id,dist){const p=D.paths[id];dist=clamp(dist,0,p.len);let k=1;whi
 
 /* ===================== GAME: day ===================== */
 const RUSH=[['m',7,9,'AM rush'],['l',12,14,'Lunch rush'],['e',17,19,'PM rush'],['n',21.5,23.5,'Night rush']];
+const dayLen=()=>G.city===0&&CS().day<3?[180,240][CS().day-1]:300;
 const hourOf=t=>6+t/((D&&D.len)||300)*18;
 function rushAt(h){return RUSH.find(r=>h>=r[1]&&h<r[2])}
+function edge(){if(NATIVE)document.body.style.background=`linear-gradient(${{meadow:'#8ED3FF,#7FB46C',harbor:'#6CCBF2,#8FC7B4',desert:'#FFB070,#D9B676',snow:'#AFC9EA,#C6D3E0',neon:'#0E0C2A,#262A44'}[C().id]})`}
 function startDay(){
   const c=C(),s=CS();
-  D={t:0,len:300,run:true,pause:false,hearts:5,del:0,lost:0,earn:0,shop:0,bays:s.bays,fleetMax:s.fleet,fleet:s.fleet,cap:c.veh.seats+s.capT*2,nslots:QN+6+2*Math.min(1,facLv('bench')),goal:100+G.city*30+(s.day-1)*20,spawnSeats:0,helpUsed:{},helpT:0,
+  D={t:0,len:dayLen(),stk:0,run:true,pause:false,hearts:5,del:0,lost:0,earn:0,shop:0,bays:s.bays,fleetMax:s.fleet,fleet:s.fleet,cap:c.veh.seats+s.capT*2,nslots:QN+6+2*Math.min(1,facLv('bench')),goal:Math.round((100+G.city*30+(s.day-1)*20)*dayLen()/1500)*5,spawnSeats:0,helpUsed:{},helpT:0,
     peeps:[],buses:[],routes:[],parts:[],cars:[],acc:.5,flags:{},hint:s.day===1&&G.city===0?0:9,pulse:{},pop:{},heliUses:0,heli:null,hl:null,express:0,calmUsed:{},expUsed:{},rushLost:0,curRush:null,weather:c.deco==='snow'?'snow':Math.random()<.3?'rain':'clear',shopT:0,dayMul:1+(s.day-1)*.07,tipDone:{},warnT:{},patB:patBonus(),shopPos:{}};
   D.slots=Array(D.nslots).fill(null);buildPaths();heliInit();buildDeco();c.dests.forEach(d=>{D.pulse[d.id]=0;D.pop[d.id]=Array(lvlOf(s.pts[d.id])+1).fill(1)});
   c.dests.forEach((d,i)=>{for(let k=0;k<2;k++)D.cars.push({dest:d.id,d:Math.random()*D.paths[d.id].len,dir:k?1:-1,col:['#FFFFFF','#FFD54A','#9FB4CC','#FF8A8A'][(i+k)%4],spd:rnd(18,30)})});
   renderCards();renderFleet();renderHearts();renderGCity();renderActs();money();
-  document.documentElement.style.setProperty('--acc',c.acc);renderGCity();
-  show('game');setTimeout(()=>banner(`Day ${s.day} · ${c.name}`,D.weather==='rain'?'Rain today: passengers lose patience faster':D.weather==='snow'?'Snowy day: it is cold out there':'4 rush hours today','blue'),300);
+  document.documentElement.style.setProperty('--acc',c.acc);edge();renderGCity();
+  show('game');setTimeout(()=>D&&banner(`Day ${s.day} · ${c.name}`,D.weather==='rain'?'Rain today: passengers lose patience faster':D.weather==='snow'?'Snowy day: it is cold out there':'4 rush hours today','blue'),300);
 }
 function rate(h){let r=h<7?.24:h<9?.88:h<12?.28:h<14?.76:h<17?.26:h<19?.95:h<21.5?.28:h<23.5?.68:.16;return r*C().diff*D.dayMul}
 function pickDest(h){const c=C(),r=rushAt(h);if(r&&Math.random()<.78){const list=c.rush[r[0]];return list[Math.floor(Math.random()*list.length)]}const ok=c.dests.filter(d=>h>=15||d.id!=='homes');return ok[Math.floor(Math.random()*ok.length)].id}
@@ -727,7 +730,7 @@ function spawn(){
   const sp=slotPos(slot);const skin=['#F4C9A6','#E2AE84','#C98B5E','#8D5B3E','#F7D9BF'][Math.floor(Math.random()*5)],hair=['#2B2230','#5A3A28','#8A5A30','#1E1E24','#C9A066','#6A4A8A'][Math.floor(Math.random()*6)];
   D.peeps.push({id:++pid,dest,type,seats:T.seats,fare:Math.round(T.fare*(C().dests.find(d=>d.id===dest).tier||1)),slot,x:sp.x+rnd(-20,20),y:H-150,tx:sp.x,ty:sp.y,st:'walk',pat:pm,pm,skin,hair,bob:Math.random()*6,spd:T.spd,shake:0,face:1,sc:0,item:null});D.slots[slot]=pid;
 }
-function loseHeart(){D.hearts--;D.lost++;D.rushLost++;renderHearts();sfx('angry');if(D.hearts<=0&&D.run){D.pause=true;setTimeout(()=>openM('#mRevive'),500)}}
+function loseHeart(){if(D.stk>2)floatTxt('Streak lost',W/2,BAY_Y-82,'r');D.stk=0;D.hearts--;D.lost++;D.rushLost++;renderHearts();sfx('angry');if(D.hearts<=0&&D.run){D.pause=true;setTimeout(()=>openM('#mRevive'),500)}}
 const dcol=id=>C().dests.find(d=>d.id===id).col,dname=id=>C().dests.find(d=>d.id===id).name;
 function findBus(p){return D.buses.filter(b=>(b.st==='dock'||b.st==='arrive')&&b.dest===p.dest&&b.cap-b.load-b.res>0).sort((a,b)=>(b.load+b.res)-(a.load+a.res))[0]}
 function tapPeep(p){if(p.st!=='wait')return;const b=findBus(p);
@@ -745,7 +748,7 @@ function callBus(k){if(!D||!D.run||D.pause)return;ai();
   D.buses.push({dest:k,bay:free[0],x:bayX(free[0]),y:BAY_Y-230,st:'arrive',t:0,cap:D.cap,load:0,res:0,bounce:0,autoGo:0,types:[],exp:useExp,fare:0});sfx('arrive');
   if(D.hint<1){D.hint=1;hint(null);$$('.cd').forEach(c=>c.classList.remove('glow'))}}
 function depart(b){if(b.st!=='dock'||b.res>0)return;b.st='leave';b.t=0;sfx('depart');if(b.load>=b.cap)misEvent('full');
-  if(b.load>0){const full=b.load>=b.cap;const bonus=full?Math.round(b.fare*.2):0;const pay=b.fare+bonus;G.coins+=pay;D.earn+=pay;floatTxt('+'+pay,b.x,BAY_Y-58,'c');if(full)floatTxt('Full bus +20%',b.x,BAY_Y-82,'g');coinFly(b.x,BAY_Y-40,Math.min(4,1+Math.floor(pay/12)));setTimeout(()=>sfx('coin'),250);misEvent('earn',pay)}
+  if(b.load>0){const full=b.load>=b.cap;D.stk=full?D.stk+1:0;const pct=20+5*Math.min(8,Math.max(0,D.stk-1));const bonus=full?Math.round(b.fare*pct/100):0;const pay=b.fare+bonus;G.coins+=pay;D.earn+=pay;floatTxt('+'+pay,b.x,BAY_Y-58,'c');if(full)floatTxt(D.stk>1?`Streak x${D.stk} · +${pct}%`:'Full bus +20%',clamp(b.x,80,W-80),BAY_Y-82,'g');coinFly(b.x,BAY_Y-40,Math.min(4,1+Math.floor(pay/12)));setTimeout(()=>sfx('coin'),250);misEvent('earn',pay)}
   D.routes.push({dest:b.dest,d:0,ph:'out',load:b.load,types:b.types,stop:0,exp:b.exp,col:dcol(b.dest)});if(D.hint===3)D.hint=9;}
 function arrive(r){const s=CS(),d=r.dest;if(r.load<=0)return;const before=lvlOf(s.pts[d]);s.pts[d]+=r.load;D.del+=r.load;D.pulse[d]=1;
   r.types.forEach(([t,n])=>{misEvent('type:'+t);});misEvent('deliver',r.load);
@@ -783,7 +786,7 @@ $('#aCalm').onclick=()=>{const r=rushAt(hourOf(D.t));const key=r?r[0]:'q'+Math.f
 $('#aExp').onclick=()=>{const r=rushAt(hourOf(D.t));const key=r?r[0]:'q'+Math.floor(hourOf(D.t)/3);if(D.expUsed[key]){toast('Already used. Available again next rush');return}D.pause=true;playAd(()=>{D.pause=false;D.expUsed[key]=1;D.express++;toast('Express bus ready: call any route');renderActs()})};
 function renderActs(){$('#heliTxt').textContent=G.heli?`Heli ×${D?D.heliUses:G.heli}`:'Heli';$('#aHeli').classList.toggle('off',!!G.heli&&D&&D.heliUses<=0);const r=D&&rushAt(hourOf(D.t));const key=D?(r?r[0]:'q'+Math.floor(hourOf(D.t)/3)):'';$('#aCalm').classList.toggle('off',!!(D&&D.calmUsed[key]));$('#aClear').classList.toggle('off',!!(D&&D.cleared));$('#aExp').classList.toggle('off',!!(D&&D.expUsed[key]));if(D&&D.express>0)$('#aExp').innerHTML=`<span class="ai" style="background:#22B07D"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="3" fill="none"/></svg></span>Ready`;else $('#aExp').innerHTML='<span class="ai" style="background:#3D8BFF"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>Express'}
 function renderCards(){const el=$('#cards');el.innerHTML='';C().dests.forEach(d=>{const b=document.createElement('button');b.className='cd';b.id='cd-'+d.id;b.style.background=`linear-gradient(160deg,${shade(d.col,.15)},${d.col} 60%,${shade(d.col,-.12)})`;
-  b.innerHTML=`<div class="bi"><svg width="20" height="20" viewBox="0 0 24 24">${dIcon(d.kind)}</svg></div>${d.name}<div class="cnt" id="cnt-${d.id}"></div><div class="call">CALL!</div>`;b.onclick=()=>callBus(d.id);el.appendChild(b)})}
+  b.innerHTML=`<div class="bi"><svg width="20" height="20" viewBox="0 0 24 24">${dIcon(d.kind)}</svg></div><span${d.name.split(' ').some(w=>w.length>8)?' style="font-size:10px;letter-spacing:-.3px"':''}>${d.name}</span><div class="cnt" id="cnt-${d.id}"></div><div class="call">CALL!</div>`;b.onclick=()=>callBus(d.id);el.appendChild(b)})}
 function dIcon(k){return{factory:'<path d="M3 20V10l5 3V10l5 3V6h3v14z" fill="#fff"/><rect x="17" y="4" width="3" height="16" fill="#fff"/>',school:'<path d="M12 4L2 9l10 5 10-5z" fill="#fff"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5L12 14.5z" fill="#fff" opacity=".85"/>',stall:'<path d="M3 9l2-5h14l2 5z" fill="#fff"/><rect x="5" y="10" width="14" height="10" rx="1.5" fill="#fff" opacity=".85"/>',park:'<circle cx="12" cy="9" r="6" fill="#fff"/><rect x="11" y="13" width="2" height="8" fill="#fff"/>',house:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="#fff"/>',tower:'<path d="M9 21l1.5-14h3L15 21z" fill="#fff"/><path d="M8 7h8l-1-3H9z" fill="#fff"/><circle cx="12" cy="3" r="1.6" fill="#fff"/>',ship:'<path d="M3 14h18l-3 6H6z" fill="#fff"/><rect x="7" y="8" width="10" height="6" rx="1" fill="#fff" opacity=".85"/><rect x="10" y="4" width="3" height="4" fill="#fff"/>',dome:'<path d="M4 20v-6a8 8 0 0 1 16 0v6z" fill="#fff"/><path d="M12 6V3" stroke="#fff" stroke-width="2"/>',tent:'<path d="M2 20L12 4l10 16z" fill="#fff"/><path d="M12 20l-3-6h6z" fill="rgba(0,0,0,.2)"/>',block:'<rect x="4" y="6" width="7" height="15" fill="#fff"/><rect x="13" y="3" width="7" height="18" fill="#fff" opacity=".85"/>'}[k]}
 function renderFleet(){let h='';for(let i=0;i<D.fleetMax;i++)h+=`<b class="${i<D.fleet?'':'out'}"></b>`;$('#fleet').innerHTML=h+`<span style="margin-left:2px">${D.fleet}</span>`}
 function renderHearts(){$$('#hearts i').forEach((e,i)=>e.classList.toggle('off',i>=D.hearts))}
@@ -812,10 +815,10 @@ $('#rvNo').onclick=()=>{closeM('#mRevive');D.pause=false;endDay(false)};
 function update(dt){
   if(!D)return;const live=D.run&&!D.pause;const c=C();
   if(live){D.t+=dt;const h=hourOf(D.t);$('#tm').textContent=String(Math.floor(h)%24).padStart(2,'0')+':'+String(Math.floor((h%1)*6)*10).padStart(2,'0');
-    const r=rushAt(h);$('#ph').textContent=r?r[3]:h<7?'Dawn':h<12?'Morning':h<17?'Afternoon':h<21.5?'Evening':'Night';$('#ph').classList.toggle('rush',!!r);$('#prog').style.width=(D.t/D.len*100)+'%';
+    const r=rushAt(h);$('#ph').textContent=r?r[3]:h<7?'Dawn':h<12?'Morning':h<17?'Midday':h<21.5?'Evening':'Night';$('#ph').classList.toggle('rush',!!r);$('#prog').style.width=(D.t/D.len*100)+'%';
     if(r&&D.curRush!==r[0]){D.curRush=r[0];D.rushLost=0;banner(r[3],{m:'Workers and students pour in',l:'Lunch crowds on the move',e:'Everyone heads home',n:'The last buses of the night'}[r[0]]);sfx('bell');renderActs()}
     if(!r&&D.curRush){if(D.rushLost===0)misEvent('perfect');D.curRush=null;renderActs()}
-    if(D.t>=D.len){D.run=false;setTimeout(()=>endDay(true),700)}
+    if(D.t>=D.len){D.run=false;setTimeout(()=>{D&&endDay(true)},700)}
     if(D.del>=D.goal&&!D.goalHit){D.goalHit=1;celebrate('Day target complete!','Keep going until the day ends')}
     D.saveT=(D.saveT||0)+dt;if(D.saveT>4){D.saveT=0;saveRun()}
     D.helpT=Math.max(0,D.helpT-dt);if(D.slots.filter(Boolean).length>=D.nslots-1)needHelp('full');
@@ -825,7 +828,7 @@ function update(dt){
     // rush tip
     {const r2=rushAt(h);const waiting=D.peeps.filter(p=>['wait','walk','toShop','buying','back'].includes(p.st)).length;const fr=waiting/D.nslots;if(r2&&!D.tipDone[r2[0]]&&!D.heli&&waiting>=5&&(fr>=.6||(D.rushLost>=1&&fr>=.4))&&D.t>6){D.tipDone[r2[0]]=1;showTip(fr>=.6)}}
     if(D.hint===0&&D.t>1.2){const card=$('#cards').firstChild.getBoundingClientRect(),ph=$('#phone').getBoundingClientRect(),sc=ph.width/W;hint('Call a bus for waiting passengers',(card.left-ph.left)/sc+40,620);$$('.cd').forEach(e=>e.classList.add('glow'));D.hint=.5}
-    if(D.hint===1&&!D.flags.h1){const p=D.peeps.find(p=>p.st==='wait'&&D.buses.some(b=>b.st==='dock'&&b.dest===p.dest));if(p){D.flags.h1=1;hint('Tap a passenger to board',p.x,p.y-115)}}
+    if(D.hint===1&&!D.flags.h1){const p=D.peeps.find(p=>p.st==='wait'&&D.buses.some(b=>b.st==='dock'&&b.dest===p.dest));if(p){D.flags.h1=1;hint('Tap or swipe passengers to board',p.x,p.y-115)}}
     if(D.hint===2&&!D.flags.h2){const b=D.buses.find(b=>b.st==='dock'&&b.load>0&&b.load<b.cap);if(b){D.flags.h2=1;D.hint=3;hint('Tap a bus to send it early',b.x,BAY_TOP-6);setTimeout(()=>{hint(null);D&&(D.hint=9)},3500)}}
   }
   for(const p of [...D.peeps]){p.bob+=dt*(p.st==='wait'?2:9);p.sc=Math.min(1,p.sc+dt*4);p.shake=Math.max(0,p.shake-dt*3);
@@ -1323,13 +1326,13 @@ function drawHomeScene(X,w,t,c){const id=c.id;const skies={meadow:['#AEE0FF','#E
   X.fillStyle='rgba(20,28,50,.18)';RR(X,w/2-62,66,124,14,7);X.fill();X.fillStyle=c.acc;RR(X,w/2-60,64,120,14,7);X.fill();X.fillStyle='#fff';X.font='800 9px Outfit';X.textAlign='center';X.fillText(c.name.toUpperCase()+' STATION',w/2,74);X.textAlign='left'}
 
 /* ===================== pause, home & resume ===================== */
-function snapRun(){if(!D||!D.run)return null;const s={city:G.city,t:D.t,del:D.del,lost:D.lost,earn:D.earn,shop:D.shop,hearts:D.hearts,goalHit:D.goalHit||0,heliUses:D.heliUses,fleet:D.fleet,fleetMax:D.fleetMax,bays:D.bays,cap:D.cap,goal:D.goal,curRush:D.curRush,rushLost:D.rushLost,tipDone:D.tipDone,helpUsed:D.helpUsed,weather:D.weather,start:D.start,flags:D.flags,
+function snapRun(){if(!D||!D.run)return null;const s={city:G.city,len:D.len,stk:D.stk,t:D.t,del:D.del,lost:D.lost,earn:D.earn,shop:D.shop,hearts:D.hearts,goalHit:D.goalHit||0,heliUses:D.heliUses,fleet:D.fleet,fleetMax:D.fleetMax,bays:D.bays,cap:D.cap,goal:D.goal,curRush:D.curRush,rushLost:D.rushLost,tipDone:D.tipDone,helpUsed:D.helpUsed,weather:D.weather,start:D.start,flags:D.flags,
   peeps:D.peeps.filter(p=>['wait','walk','toShop','buying','back'].includes(p.st)).map(p=>({dest:p.dest,type:p.type,seats:p.seats,fare:p.fare,slot:p.slot,pat:p.pat,pm:p.pm,skin:p.skin,hair:p.hair,item:p.item})),
   buses:D.buses.filter(b=>b.st==='dock'||b.st==='arrive').map(b=>{const bp=D.peeps.filter(p=>p.st==='board'&&p.bus===b);return{dest:b.dest,bay:b.bay,cap:b.cap,load:b.load+b.res,fare:b.fare+bp.reduce((a,p)=>a+p.fare,0),types:[...b.types,...bp.map(p=>[p.type,p.seats])],exp:b.exp}}),
   routes:D.routes.map(r=>({dest:r.dest,d:r.d,ph:r.ph,load:r.load,types:r.types,stop:r.stop,exp:r.exp,col:r.col}))};return s}
 function saveRun(){const s=snapRun();if(s){CS().run=s;save()}}
 function clearRun(){delete CS().run;save()}
-function restoreRun(){const s=CS().run;startDay();const c=C();Object.assign(D,{t:s.t,del:s.del,lost:s.lost,earn:s.earn,shop:s.shop,hearts:s.hearts,goalHit:s.goalHit,heliUses:s.heliUses,fleet:s.fleet,fleetMax:s.fleetMax,bays:s.bays,cap:s.cap,goal:s.goal,curRush:s.curRush,rushLost:s.rushLost,tipDone:s.tipDone||{},helpUsed:s.helpUsed||{},weather:s.weather,flags:s.flags||{},hint:9});
+function restoreRun(){const s=CS().run;startDay();const c=C();Object.assign(D,{len:s.len||300,stk:s.stk||0,t:s.t,del:s.del,lost:s.lost,earn:s.earn,shop:s.shop,hearts:s.hearts,goalHit:s.goalHit,heliUses:s.heliUses,fleet:s.fleet,fleetMax:s.fleetMax,bays:s.bays,cap:s.cap,goal:s.goal,curRush:s.curRush,rushLost:s.rushLost,tipDone:s.tipDone||{},helpUsed:s.helpUsed||{},weather:s.weather,flags:s.flags||{},hint:9});
   D.start=s.start||{...CS().pts};if(D.hl&&D.heliUses<=0)D.hl.st='gone';
   s.peeps.forEach(q=>{if(q.slot>=D.nslots||D.slots[q.slot])return;const sp=slotPos(q.slot);D.peeps.push({id:++pid,dest:q.dest,type:q.type,seats:q.seats,fare:q.fare,slot:q.slot,x:sp.x,y:sp.y,tx:sp.x,ty:sp.y,st:'wait',pat:q.pat,pm:q.pm,skin:q.skin,hair:q.hair,bob:Math.random()*6,spd:PAX[q.type].spd,shake:0,face:sp.seat||1,sc:1,item:q.item});D.slots[q.slot]=pid});
   s.buses.forEach(q=>{if(q.bay>=D.bays||D.buses.some(b=>b.bay===q.bay))return;D.buses.push({dest:q.dest,bay:q.bay,x:bayX(q.bay),y:BAY_Y,st:'dock',t:0,cap:q.cap,load:q.load,res:0,bounce:0,autoGo:q.load>=q.cap?.6:0,types:q.types,exp:q.exp,fare:q.fare})});
@@ -1348,7 +1351,7 @@ const HOW=[
  ['#FF6B5B','ppl','Passengers arrive','People walk into your station and wait for a bus to their district. The icon above each person shows where they want to go.'],
  ['#22B07D','clock','Queue, benches and patience','They line up in the queue first, then sit on the side benches. The ring under each person is their patience: green is calm, red means they are about to leave.'],
  ['#3D8BFF','bus','Call a bus','Tap a destination button at the bottom to call a bus. A red CALL! means many people are waiting for that one.'],
- ['#8B6CFF','tap','Board and send','Tap passengers with the matching icon to board them. Tap the bus to send it. You earn coins when it leaves, and a full bus pays 20% extra.'],
+ ['#8B6CFF','tap','Board and send','Tap passengers with the matching icon, or swipe over them, to board. Tap the bus to send it. A full bus pays 20% extra, and every full bus in a row pays even more.'],
  ['#E0A23A','city','Grow the city','Buses drive to their district on the map. Every arrival builds it up. Build a city to 70% to unlock the next one.'],
  ['#FF5C7A','heart','Hearts and the day target','Each person who gives up costs a heart. Reach the day target, then keep going until midnight. Watch for the 4 rush hours.'],
  ['#FF8A4C','shop','Shops and upgrades','Build tea stalls, food, benches and more in the Station menu. They keep passengers patient and earn extra coins.'],
@@ -1429,15 +1432,19 @@ cv.addEventListener('pointerdown',e=>{if(!D||!D.run||D.pause)return;ai();const r
   let best=null,bd=1e9;for(const p of D.peeps){if(!['wait','walk','toShop','buying','back'].includes(p.st))continue;const d=Math.hypot(p.x-x,(p.y-24)-y);const rad=PAX[p.type].group?34:28;if(d<rad&&d<bd){bd=d;best=p}}
   if(best){if(best.st==='walk'){best.x=best.tx;best.y=best.ty;best.st='wait'}else if(best.st==='toShop'||best.st==='buying'){const s2=slotPos(best.slot);best.st='back';best.tx=s2.x;best.ty=s2.y;best.autoBoard=true;sfx('pop');return}else if(best.st==='back'){best.autoBoard=true;return}tapPeep(best);return}
   for(const b of D.buses){if(b.st==='dock'&&Math.abs(x-b.x)<BUS_W/2+6&&Math.abs(y-b.y)<BUS_H/2+6){if(b.res>0){b.goAfter=true;return}if(b.load===0){b.bounce=.6;return}depart(b);return}}});
+cv.style.touchAction='none';let swipe=null;
+cv.addEventListener('pointerdown',e=>{swipe=e.pointerId});['pointerup','pointercancel','pointerleave'].forEach(k=>cv.addEventListener(k,()=>{swipe=null}));
+cv.addEventListener('pointermove',e=>{if(swipe!==e.pointerId||!D||!D.run||D.pause)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+  for(const p of [...D.peeps])if(p.st==='wait'&&Math.hypot(p.x-x,(p.y-24)-y)<27&&findBus(p))tapPeep(p)});
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
   if($('#game').classList.contains('on')){update(dt);draw(t);$('#pov').classList.toggle('on',!!(D&&D.paused&&!$('#mPause').classList.contains('on')))}
   if($('#home').classList.contains('on')){drawHomeBg(t);drawHome(t)}
   requestAnimationFrame(loop)}
 const _sd=startDay;startDay=function(){_sd();D.start={...CS().pts}};
-$('#introGo').onclick=()=>{ai();sfx('horn');$('#intro').classList.add('off');G.seen=true;save();if(!G.tourH)setTimeout(()=>startTour('home',()=>{G.tourH=1;save()}),600)};
+$('#introGo').onclick=()=>{ai();sfx('horn');$('#intro').classList.add('off');G.seen=true;save();startDay()};
 if(G.seen)$('#intro').classList.add('off');
-renderHome();requestAnimationFrame(loop);
+renderHome();edge();requestAnimationFrame(loop);
 /* ---- Android: back button, app in background ---- */
 const _plugs={};function plug(n){if(n in _plugs)return _plugs[n];let v=null;const Cp=window.Capacitor;try{if(Cp){if(Cp.Plugins&&Cp.Plugins[n])v=Cp.Plugins[n];else if(Cp.isNativePlatform&&Cp.isNativePlatform()&&Cp.registerPlugin)v=Cp.registerPlugin(n)}}catch(_){v=null}return _plugs[n]=v}
 function onBack(exit){if(TR){endTour();return}const open=[...$$('.modal.on')];if(open.length){const m=open[open.length-1];if(['mEnd','mRevive'].includes(m.id))return;m.classList.remove('on');if(m.id==='mTip'&&D){D.pause=false}return}

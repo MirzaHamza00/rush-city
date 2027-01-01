@@ -1,12 +1,9 @@
 name: Build Play Store release (AAB)
 
 on:
+  push:
+    branches: [release]
   workflow_dispatch:
-    inputs:
-      version_name:
-        description: 'Version name shown on Google Play (for example 1.0.0)'
-        required: true
-        default: '1.0.0'
 
 permissions:
   contents: write
@@ -17,6 +14,9 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v4
+
+      - name: Read the version
+        run: echo "VNAME=$(cat VERSION)" >> "$GITHUB_ENV"
 
       - name: Check the signing key is set up
         env:
@@ -50,12 +50,12 @@ jobs:
         run: npm install
 
       - name: Create and configure the Android project
-        run: scripts/setup-android.sh $(( 1000 + ${{ github.run_number }} )) "${{ inputs.version_name }}" "${{ vars.ADMOB_APP_ID || 'ca-app-pub-8492279813789325~5752832500' }}"
+        run: scripts/setup-android.sh $(( 1000 + ${{ github.run_number }} )) "${{ env.VNAME }}" "${{ vars.ADMOB_APP_ID || 'ca-app-pub-8492279813789325~5752832500' }}"
 
       - name: Build the App Bundle
         run: |
           cd android
-          ./gradlew bundleRelease --no-daemon
+          for i in 1 2 3; do ./gradlew bundleRelease --no-daemon && ok=1 && break; sleep 20; done; [ -n "${ok:-}" ]
 
       - name: Sign the App Bundle with the upload key
         env:
@@ -64,21 +64,21 @@ jobs:
           AL: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           echo "$KS" | base64 -d > upload.jks
-          cp android/app/build/outputs/bundle/release/app-release.aab "Rush-City-${{ inputs.version_name }}.aab"
-          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore upload.jks -storepass "$PW" "Rush-City-${{ inputs.version_name }}.aab" "$AL"
-          jarsigner -verify "Rush-City-${{ inputs.version_name }}.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "Rush-City-${{ env.VNAME }}.aab"
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore upload.jks -storepass "$PW" "Rush-City-${{ env.VNAME }}.aab" "$AL"
+          jarsigner -verify "Rush-City-${{ env.VNAME }}.aab"
           rm upload.jks
 
       - name: Save the App Bundle
         uses: actions/upload-artifact@v4
         with:
-          name: Rush-City-${{ inputs.version_name }}-aab
-          path: Rush-City-${{ inputs.version_name }}.aab
+          name: Rush-City-${{ env.VNAME }}-aab
+          path: Rush-City-${{ env.VNAME }}.aab
 
       - name: Attach the App Bundle to a private draft release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: release-${{ inputs.version_name }}-${{ github.run_number }}
-          name: Rush City ${{ inputs.version_name }} (Play upload, build ${{ github.run_number }})
+          tag_name: release-${{ env.VNAME }}-${{ github.run_number }}
+          name: Rush City ${{ env.VNAME }} (Play upload, build ${{ github.run_number }})
           draft: true
-          files: Rush-City-${{ inputs.version_name }}.aab
+          files: Rush-City-${{ env.VNAME }}.aab
